@@ -1,0 +1,17 @@
+# Local database (created when the app runs)
+instance/
+*.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets / environment (Ansible generates this later)
+.env
+
+# Terraform
+terraform/.terraform/
+*.tfstate
+*.tfstate.backup
