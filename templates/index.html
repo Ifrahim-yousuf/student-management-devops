@@ -1,0 +1,22 @@
+<h1>Student Management System</h1>
+<form action="/add" method="post">
+  <input name="name" placeholder="Name" required>
+  <input name="email" placeholder="Email" required>
+  <input name="course" placeholder="Course">
+  <button>Add</button>
+</form>
+<hr>
+{% for s in students %}
+<div>
+  <form action="/update/{{ s.id }}" method="post" style="display:inline">
+    <input name="name" value="{{ s.name }}">
+    <input name="email" value="{{ s.email }}">
+    <input name="course" value="{{ s.course or '' }}">
+    <button>Update</button>
+  </form>
+  <form action="/delete/{{ s.id }}" method="post" style="display:inline">
+    <button>Delete</button>
+  </form>
+</div>
+{% endfor %}
+<footer>Version {{ version }}</footer>
