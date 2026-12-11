@@ -6,6 +6,7 @@
   <button>Add</button>
 </form>
 <hr>
+<p>Total students: {{ students|length }}</p>
 {% for s in students %}
 <div>
   <form action="/update/{{ s.id }}" method="post" style="display:inline">
