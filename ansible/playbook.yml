@@ -1,0 +1,32 @@
+- name: Configure host for Student Management System
+  hosts: local
+  vars:
+    project_dir: "{{ playbook_dir }}/.."
+    app_version: "1.1.0"
+
+  tasks:
+    - name: Install system dependencies
+      ansible.builtin.apt:
+        name:
+          - git
+          - python3-pip
+          - python3-venv
+          - curl
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+      become: true
+
+    - name: Ensure logs directory exists
+      ansible.builtin.file:
+        path: "{{ project_dir }}/logs"
+        state: directory
+
+    - name: Generate application environment (.env) file
+      ansible.builtin.copy:
+        dest: "{{ project_dir }}/.env"
+        content: |
+          POSTGRES_USER=student
+          POSTGRES_PASSWORD=secret
+          POSTGRES_DB=studentdb
+          APP_VERSION={{ app_version }}

@@ -1,0 +1,31 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, development, "feature/**"]
+  pull_request:
+    branches: [main, development]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code          # requirement 1
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies (build)  # requirement 2
+        run: pip install -r requirements.txt
+
+      - name: Lint with flake8
+        run: flake8 app.py tests --max-line-length=100
+
+      - name: Run tests                     # requirement 3
+        run: pytest -v
+
+      - name: Build Docker image
+        run: docker build -t student-mgmt:${{ github.sha }} . 
